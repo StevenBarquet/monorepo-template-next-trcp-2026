@@ -1,95 +1,35 @@
 'use client';
 
 // ---Dependencies
-import { type ReactElement, useState } from 'react';
-import { Button, Checkbox, Input, Spin } from 'antd';
-import { Icon } from '@iconify/react';
-// ---Store
-import { useExampleStore } from 'src/app/_store/exampleData/exampleStore';
-// ---Querys
-import {
-  useFetchExample,
-  useUpsertExample,
-  useDeleteExample,
-} from 'src/app/_querys/example/useFetchExample';
-// ---Common
-import { EmptyState } from 'src/app/_common/EmptyState/EmptyState';
+import type { ReactElement } from 'react';
+// ---Components
+import { HelloWorld } from './HelloWorld/HelloWorld';
+import { VanillaExample } from './VanillaExample/VanillaExample';
 // ---Config
 import style from './ExampleHome.module.scss';
 
+/**
+ * ExampleHome: contenedor principal de la landing. Placeholder base del template
+ * — reemplázalo por el contenido real de tu proyecto. Demuestra el CRUD `example`
+ * consumido de dos formas: React Query (HelloWorld) y cliente vanilla (VanillaExample).
+ */
 export function ExampleHome(): ReactElement {
-  // -----------------------CONSTS, HOOKS, STATES
-  const query = useFetchExample();
-  const { items } = useExampleStore();
-  const upsert = useUpsertExample();
-  const remove = useDeleteExample();
-  const [name, setName] = useState('');
-
-  // -----------------------AUX METHODS
-  function handleCreate(): void {
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    upsert.mutate({ id: crypto.randomUUID(), name: trimmed });
-    setName('');
-  }
-
-  function handleToggle(id: string, done: boolean): void {
-    upsert.mutate({ id, done });
-  }
-
-  function handleDelete(id: string): void {
-    remove.mutate({ id });
-  }
-
   // -----------------------RENDER
   return (
     <div className={style.ExampleHome}>
-      <h1 className="title">Example</h1>
-
-      <div className="form">
-        <Input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onPressEnter={handleCreate}
-          placeholder="New item name"
-          allowClear
-        />
-        <Button
-          type="primary"
-          onClick={handleCreate}
-          loading={upsert.isPending}
-          disabled={!name.trim()}
-        >
-          Add
-        </Button>
-      </div>
-
-      {query.isLoading ? (
-        <div className="loading">
-          <Spin />
+      <div className="centerContainer">
+        <h2>
+          Next.js <span>tRPC · Firebase</span>
+        </h2>
+        <div className="card">
+          <h3>Frontend listo 🎉</h3>
+          <HelloWorld />
         </div>
-      ) : items.length === 0 ? (
-        <EmptyState icon="mdi:playlist-remove" text="No items yet" />
-      ) : (
-        <ul className="list">
-          {items.map((item) => (
-            <li key={item.id} className="item">
-              <Checkbox
-                checked={item.done}
-                onChange={(e) => handleToggle(item.id, e.target.checked)}
-              >
-                <span className={item.done ? 'done' : ''}>{item.name}</span>
-              </Checkbox>
-              <Button
-                type="text"
-                danger
-                onClick={() => handleDelete(item.id)}
-                icon={<Icon icon="mdi:trash-can-outline" width={18} />}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
+        <div className="card">
+          <h3>tRPC · cliente vanilla</h3>
+          <VanillaExample />
+        </div>
+      </div>
     </div>
   );
 }

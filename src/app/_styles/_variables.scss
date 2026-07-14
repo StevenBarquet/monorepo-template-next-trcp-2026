@@ -80,6 +80,18 @@ $colorError: #ff4d4f;
   color: #ffffff;
 }
 
+@mixin darkBackgroundGradient() {
+  background: $bgBase;
+  background: linear-gradient(
+    to bottom,
+    $bgBase 0%,
+    $bgBase 20%,
+    $bgCard 50%,
+    $bgBase 80%,
+    $bgBase 100%
+  );
+}
+
 //----------------------Sizes------------------
 $headerHeight: 58px;
 $headerHeightMobile: 58px;
