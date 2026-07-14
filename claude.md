@@ -1,3 +1,7 @@
+# Language
+
+- SIEMPRE responde en español. Nunca uses inglés en tus respuestas al usuario.
+
 # Project Rules
 
 ## Git Policy
@@ -8,17 +12,70 @@
 
 ## Stack
 
-- Next.js 14 (App Router)
-- tRPC (with SuperJSON transformer, **Zod** for input validation)
-- React Query (via tRPC react hooks)
-- Ant Design 5 (ConfigProvider for theming)
+- Next.js 16 (App Router, **React Compiler** activo — ver Memoización)
+- tRPC 11 (with SuperJSON transformer, **Zod 4** for input validation)
+- React Query 5 (via tRPC react hooks)
+- Ant Design 6 (ConfigProvider for theming)
 - Manual forms (useState + Ant Design components) — no forms library, to keep the initial payload light
-- Zustand (with devtools middleware) for client state
+- Zustand 5 (with devtools middleware) for client state
 - Firebase/Firestore as database (via `createFirestoreRepo` pattern)
 - SCSS Modules for styling
 - dayjs for dates
 - react-forge-grid (Frow, Fcol) for form layouts
 - TypeScript strict
+
+## Dependencies
+
+- **Package manager: npm.** Runtime **Node ≥26** (`engines` en `package.json`).
+- **PROHIBIDO instalar dependencias sin el flag `-E` (`--save-exact`).** Siempre
+  versiones exactas, nunca rangos con caret (`^`) ni tilde (`~`). Ejemplo correcto:
+  `npm install -E <pkg>` / `npm install -D -E <pkg>`. Todo `package.json` de este
+  repo está pineado a versión exacta: si termina con `^` o `~`, es un error —
+  pínnealo.
+  ⚠️ Poner la versión en el nombre (`npm i pkg@1.2.3`) **NO basta**: npm igual
+  escribe `^1.2.3`. El flag `-E` es obligatorio SIEMPRE, incluso con versión
+  explícita. Antes de correr cualquier `npm install`, verifica que `-E` esté presente.
+
+## Scaffolding — Prefer Generators
+
+- Para crear componentes, páginas o stores, **usa los generadores plop**
+  (`npm run generate-comp`, `npm run generate-page`, `npm run generate-store`) en vez
+  de crear los archivos a mano. Garantizan estructura, naming y boilerplate
+  consistentes con estas convenciones.
+- Crea archivos a mano solo cuando ningún generador cubra el caso.
+- Si un generador produce algo desactualizado respecto a estas reglas, **arregla la
+  plantilla** (`generators/`), no solo el archivo generado.
+
+> **Hook de convenciones.** Existe un hook `PreToolUse` (ver
+> [`.claude/settings.json`](.claude/settings.json) →
+> [`.claude/hooks/conventions-reminder.mjs`](.claude/hooks/conventions-reminder.mjs))
+> que, al escribir/editar archivos en `src/app` o `src/server`, reinyecta un
+> recordatorio de releer la sección relevante de este archivo. **claude.md es la fuente
+> única de verdad**: agrega o modifica convenciones AQUÍ; el hook solo apunta a este
+> archivo, no duplica reglas. La regla es firme por defecto; solo se salta si el usuario
+> lo autoriza explícitamente para ese archivo (sin extenderse al resto de la conversación).
+
+## Verification (before calling something done)
+
+- Tras cambios no triviales, **verifica que compila** antes de darlo por terminado:
+  `npm run build` (o al menos `tsc --noEmit` + levantar `npm run dev`) y `npm run lint`.
+- Confirmar que **no hay errores ni warnings** nuevos.
+- No reportar un cambio como completo sin esta verificación.
+
+## Prefer Modern Syntax
+
+- Al tocar configs, estilos o TS, usa siempre la **API moderna vigente** de cada
+  herramienta y evita sintaxis deprecada aunque "todavía funcione". Ejemplos ya
+  adoptados: `@use`/`@forward` en Sass (nunca `@import`), módulo `sass:color`
+  (`color.mix(...)`) en vez de las funciones globales `mix()`/`lighten()`/`darken()`.
+
+## No Quick-Fix Hacks
+
+- **Nunca implementes soluciones rápidas que trasladen complejidad al developer.**
+  Si un problema es de tooling/config, resuélvelo en tooling/config — no ensucies el
+  código fuente para "salir del paso".
+- Ante un problema de build/runtime, **arregla la configuración o cambia la
+  herramienta** — nunca parches repetitivos en el código fuente.
 
 ## Project Structure
 
@@ -114,10 +171,21 @@ import style from './MyComponent.module.scss';
 ### className Usage
 
 - The root element uses the SCSS module reference: `className={style.ComponentName}`
-- All child elements use plain string classNames: `className="child-class"`
+- All child elements use plain string classNames: `className="childClass"`
 - Never reference `style.xxx` for anything other than the root element
 - This works because SCSS modules have class collision names disabled in this project
 - If the component has NO SCSS file, the root also uses a plain string: `className="ComponentName"`
+
+### Class naming — camelCase
+
+- Todas las clases y classNames van en **camelCase**, nunca kebab-case ni
+  snake_case. El nombre del componente raíz es PascalCase (coincide con el
+  componente); los hijos son camelCase: `dayHeader`, `emptyState`, `badgeActive`.
+
+```tsx
+<div className="dayHeader">      {/* GOOD */}
+<div className="day-header">     {/* BAD — kebab-case */}
+```
 
 ## Styling Rules
 
@@ -316,6 +384,12 @@ export function MyFormComponent(): ReactElement {
 - If you think you need `useEffect`, first consider: Zustand, context, `onSuccess`, computed values, or restructuring the data flow
 - The only acceptable uses: third-party library integration that requires imperative setup, or browser APIs with no React binding
 
+## Memoización
+
+- **NO uses `useCallback` ni `useMemo`.** El React Compiler (activo en el build vía
+  `reactCompiler: true` en `next.config.js`) memoiza automáticamente componentes y
+  hooks: escribe funciones y valores normales.
+
 ## TypeScript Conventions
 
 - Use `type` imports where possible
@@ -330,11 +404,17 @@ export function MyFormComponent(): ReactElement {
 - `'use client'` directive at the top of client components
 - Explicit return types on components (`: ReactElement`)
 - No comments explaining WHAT — only WHY when non-obvious
+- **Idioma del código: español.** Nombres de variables, funciones, etc. van en
+  español por defecto. Se permite inglés en un nombre puntual solo si **reduce
+  significativamente** su longitud sin perder claridad. Comentarios, JSDoc, notas,
+  mensajes de commit y textos van **siempre en español**.
 - Keep JSX clean and readable — minimal props, minimal className noise
 - Prefer semantic HTML tags for both accessibility and styling convenience
 - Responsive design via the `onlyIn()` mixin (mob, desk, xs, sm, md, lg, xl, xxl)
 
 ## File Organization
 
-- Imports order: Dependencies → UI Dependencies → Custom Hooks → Components → Config/Utils → Styles
-- Mark import sections with comments: `// ---Dependencies`, `// ---Custom Hooks`, `// ---Components`, `// ---Config`
+- Los imports van todos **hasta arriba del archivo**. No importa su orden, su
+  agrupación ni el estilo — solo que estén al inicio.
+- No uses comentarios decoradores de sección en los imports (`// ---Dependencies`,
+  `// ---Styles`, etc.).
