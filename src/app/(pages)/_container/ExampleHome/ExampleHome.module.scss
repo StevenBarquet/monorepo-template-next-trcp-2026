@@ -1,0 +1,33 @@
+@import '/src/app/_styles/variables';
+@import '/src/app/_styles/utils';
+
+.ExampleHome {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+
+  .title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: $textPrimary;
+  }
+
+  .form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .list {
+    .item {
+      .done {
+        text-decoration: line-through;
+        color: $textMuted;
+      }
+    }
+  }
+}

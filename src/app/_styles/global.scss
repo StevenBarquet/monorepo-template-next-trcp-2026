@@ -1,0 +1,99 @@
+@import "variables";
+@import "./utils";
+/* inter-latin-wght-normal */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304,
+    U+0308-0309, U+0323, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+// ----------------------------------Layout------------------------------------
+
+main {
+  font-family: "Inter";
+  font-size: 16px;
+  background-color: $bgBase;
+  color: $textPrimary;
+  min-height: 100vh;
+}
+// -----------TRUE GLOBAL
+
+.center-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+// Hace que el texto dentro del contenedor no sea seleccionable
+.unselectable {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none;
+}
+
+// Week picker popup (position + content-specific styles only)
+.week-picker-popup {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  .ant-picker-content {
+    th, td {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+  }
+
+  .ant-picker-header {
+    font-size: 15px;
+  }
+
+  .ant-picker-cell-disabled .ant-picker-cell-inner {
+    color: $textMuted !important;
+  }
+
+  .ant-picker-cell-week .ant-picker-cell-inner {
+    color: $primaryColor;
+    opacity: 0.6;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+// -----------ANT DESIGN GLOBAL OVERRIDES
+
+.ant-btn-primary {
+  box-shadow: 0 2px 0 $primaryColor8;
+}
+
+.ant-btn-primary:disabled {
+  color: $textMuted !important;
+  background: $bgCard !important;
+  border-color: $borderSubtle !important;
+  box-shadow: none;
+}
+
+.ant-picker-dropdown {
+  .ant-picker-header button {
+    color: $textSecondary !important;
+  }
+
+  .ant-picker-header button:hover {
+    color: $primaryColor !important;
+  }
+
+  .ant-picker-panel-container {
+    border-radius: 12px;
+    border: 1px solid $borderSubtle;
+    overflow: hidden;
+  }
+}
+
+.customHelper {
+  color: $colorError;
+  margin: 3px 0px 8px 0px;
+}
