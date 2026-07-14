@@ -2,7 +2,7 @@
 
 // ---Dependencies
 import { type ReactElement, useState } from 'react';
-import { Button, Checkbox, Input, List } from 'antd';
+import { Button, Checkbox, Input, Spin } from 'antd';
 import { Icon } from '@iconify/react';
 // ---Store
 import { useExampleStore } from 'src/app/_store/exampleData/exampleStore';
@@ -64,35 +64,31 @@ export function ExampleHome(): ReactElement {
         </Button>
       </div>
 
-      {items.length === 0 && !query.isLoading ? (
+      {query.isLoading ? (
+        <div className="loading">
+          <Spin />
+        </div>
+      ) : items.length === 0 ? (
         <EmptyState icon="mdi:playlist-remove" text="No items yet" />
       ) : (
-        <List
-          className="list"
-          loading={query.isLoading}
-          dataSource={items}
-          renderItem={(item) => (
-            <List.Item
-              className="item"
-              actions={[
-                <Button
-                  key="delete"
-                  type="text"
-                  danger
-                  onClick={() => handleDelete(item.id)}
-                  icon={<Icon icon="mdi:trash-can-outline" width={18} />}
-                />,
-              ]}
-            >
+        <ul className="list">
+          {items.map((item) => (
+            <li key={item.id} className="item">
               <Checkbox
                 checked={item.done}
                 onChange={(e) => handleToggle(item.id, e.target.checked)}
               >
                 <span className={item.done ? 'done' : ''}>{item.name}</span>
               </Checkbox>
-            </List.Item>
-          )}
-        />
+              <Button
+                type="text"
+                danger
+                onClick={() => handleDelete(item.id)}
+                icon={<Icon icon="mdi:trash-can-outline" width={18} />}
+              />
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

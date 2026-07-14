@@ -123,16 +123,18 @@ import style from './MyComponent.module.scss';
 
 ### SCSS Module Boilerplate
 
-Every SCSS module file MUST import variables and utils, even if not immediately used:
+Every SCSS module file MUST forward variables and utils, even if not immediately used. Use `@use ... as *` (modern Sass module system — `@import` is deprecated and slated for removal in Dart Sass 3):
 
 ```scss
-@import '/src/app/_styles/variables';
-@import '/src/app/_styles/utils';
+@use '/src/app/_styles/variables' as *;
+@use '/src/app/_styles/utils' as *;
 
 .ComponentName {
   // styles here
 }
 ```
+
+The `as *` suffix keeps variables and mixins available unqualified (`$primaryColor`, `@include onlyIn(mob)`), matching the plop generators. Inside `_styles/`, color helpers come from `sass:color` (`@use 'sass:color'; color.mix(...)`) and map helpers from `sass:map`.
 
 ### Minimize classNames in JSX
 

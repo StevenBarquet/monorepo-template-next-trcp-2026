@@ -1,5 +1,5 @@
-@import '/src/app/_styles/variables';
-@import '/src/app/_styles/utils';
+@use '/src/app/_styles/variables' as *;
+@use '/src/app/_styles/utils' as *;
 
 .ExampleHome {
   display: flex;
@@ -22,12 +22,29 @@
     gap: 8px;
   }
 
+  .loading {
+    display: flex;
+    justify-content: center;
+    padding: 32px 0;
+  }
+
   .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
     .item {
-      .done {
-        text-decoration: line-through;
-        color: $textMuted;
-      }
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 4px;
+      border-bottom: 1px solid $borderSubtle;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: $textMuted;
     }
   }
 }

@@ -1,5 +1,5 @@
-@import '/src/app/_styles/variables';
-@import '/src/app/_styles/utils';
+@use '/src/app/_styles/variables' as *;
+@use '/src/app/_styles/utils' as *;
 
 .BottomNav {
   position: fixed;

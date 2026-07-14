@@ -88,20 +88,15 @@ export function createFirestoreRepo<T extends Record<string, any>>(
       : undefined,
     /**create: Este método toma un objeto de entrada de tipo T, verifica si los campos únicos no existen ya, y luego crea un nuevo documento en la colección "collectionName" con los datos de entrada. Devuelve la referencia del documento creado. */
     create: async (input: T) => {
-      let docOperation = undefined;
-
       const fullData = { ...defaults, ...omit(input, ['id']) } as T;
 
       const dbRef = collection(db, collectionName);
       const docRef = await addDoc(dbRef, fullData);
-      docOperation = docRef;
 
       debug(
         `nuevo registro para "${collectionName}" creado con id: ${docRef.id}`
       );
-      return docOperation as unknown as
-        | undefined
-        | DocumentReference<DocumentData>;
+      return docRef as DocumentReference<DocumentData> | undefined;
     },
     /**delete: Este método toma un docId y elimina el documento con el ID dado de la colección "collectionName". */
     delete: async (docId: string) => {
@@ -218,10 +213,11 @@ export function createFirestoreRepo<T extends Record<string, any>>(
         exists: boolean;
       } = {
         exists: docSnap.exists(),
-        get: docSnap.get,
+        get: docSnap.get.bind(docSnap),
         id: docSnap.id,
         metadata: docSnap.metadata,
         ref: docSnap.ref,
+        toJSON: docSnap.toJSON.bind(docSnap),
         data,
       };
       debug(`Búsqueda exitosa en "${collectionName}" con id: ${fullInfo.id}`);
@@ -269,9 +265,10 @@ export function createFirestoreRepo<T extends Record<string, any>>(
         docs: querySnapshot.docs,
         empty: querySnapshot.empty,
         metadata: querySnapshot.metadata,
-        docChanges: querySnapshot.docChanges,
+        docChanges: querySnapshot.docChanges.bind(querySnapshot),
         query: querySnapshot.query,
         size: querySnapshot.size,
+        toJSON: querySnapshot.toJSON.bind(querySnapshot),
         results,
       };
       debug(

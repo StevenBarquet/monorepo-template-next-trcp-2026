@@ -10,7 +10,11 @@ function useEventListener<K extends keyof WindowEventMap>(
 function useEventListener<
   K extends keyof HTMLElementEventMap,
   T extends HTMLElement = HTMLDivElement,
->(eventName: K, handler: (event: HTMLElementEventMap[K]) => void, element: RefObject<T>): void;
+>(
+  eventName: K,
+  handler: (event: HTMLElementEventMap[K]) => void,
+  element: RefObject<T | null>,
+): void;
 
 /**
  *
@@ -25,7 +29,7 @@ function useEventListener<
 >(
   eventName: KW | KH,
   handler: (event: WindowEventMap[KW] | HTMLElementEventMap[KH] | Event) => void,
-  element?: RefObject<T>,
+  element?: RefObject<T | null>,
 ) {
   // Crear una referencia que almacene el controlador
   const savedHandler = useRef(handler);
