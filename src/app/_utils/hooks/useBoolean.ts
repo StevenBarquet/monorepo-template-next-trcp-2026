@@ -1,9 +1,4 @@
-import {
-  type Dispatch,
-  type SetStateAction,
-  useCallback,
-  useState,
-} from "react";
+import { type Dispatch, type SetStateAction, useState } from 'react';
 
 export interface ReturnUseBoolean {
   value: boolean;
@@ -26,9 +21,9 @@ export interface ReturnUseBoolean {
 export function useBoolean(defaultValue?: boolean): ReturnUseBoolean {
   const [value, setValue] = useState(!!defaultValue);
 
-  const setTrue = useCallback(() => setValue(true), []);
-  const setFalse = useCallback(() => setValue(false), []);
-  const toggle = useCallback(() => setValue((x) => !x), []);
+  const setTrue = (): void => setValue(true);
+  const setFalse = (): void => setValue(false);
+  const toggle = (): void => setValue((x) => !x);
 
   return {
     value,

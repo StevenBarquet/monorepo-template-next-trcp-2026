@@ -32,8 +32,8 @@ import { type ExampleFromDB } from "src/server/entities/example/exampleTypes";
 
 // Datos mock in-memory (sin DB, como arranque del template).
 const mockItems: ExampleFromDB[] = [
-  { id: "1", name: "First item", description: "", done: false },
-  { id: "2", name: "Second item", description: "", done: true },
+  { id: "1", name: "Primer elemento", description: "", done: false },
+  { id: "2", name: "Segundo elemento", description: "", done: true },
 ];
 
 export const exampleRouter = createTRPCRouter({

@@ -6,8 +6,8 @@ import { createTRPCContext } from "src/server/api/trpc";
 import { allEnvs } from "src/shared/config/allEnvs";
 
 /**
- * This wraps the `createTRPCContext` helper and provides the required context for the tRPC API when
- * handling a HTTP request (e.g. when you make requests from Client Components).
+ * Envuelve el helper `createTRPCContext` y provee el contexto que necesita la API
+ * tRPC al manejar una petición HTTP (p. ej. desde Client Components).
  */
 const createContext = async (req: NextRequest) => {
   return createTRPCContext({

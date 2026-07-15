@@ -1,8 +1,6 @@
 'use client';
 
-// ---Dependencies
 import { type ReactElement } from 'react';
-// ---Config
 import style from './PageHeader.module.scss';
 
 interface Props {
@@ -13,10 +11,10 @@ export function PageHeader({ subtitle }: Props): ReactElement {
   // -----------------------RENDER
   return (
     <header className={style.PageHeader}>
-      <span className="brand-icon">⚡</span>
-      <div className="brand-text">
+      <span className="brandIcon">⚡</span>
+      <div className="brandText">
         <h1>App Template</h1>
-        <span className="brand-sub">{subtitle}</span>
+        <span className="brandSub">{subtitle}</span>
       </div>
     </header>
   );

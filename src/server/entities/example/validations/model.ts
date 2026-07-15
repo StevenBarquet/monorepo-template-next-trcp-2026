@@ -10,7 +10,3 @@ export const exampleUpsertSchema = z.object({
 export const exampleDeleteSchema = z.object({
   id: z.string().min(1),
 });
-
-export const exampleGetByIdSchema = z.object({
-  id: z.string().min(1),
-});

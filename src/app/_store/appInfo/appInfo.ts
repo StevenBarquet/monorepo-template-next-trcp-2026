@@ -3,7 +3,7 @@ import { devtools } from 'zustand/middleware';
 
 interface State {
   isMobile: boolean;
-  winSize?: "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
+  winSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
   width?: number;
   isLoadingGlobal: boolean;
   clientLoaded: boolean;
@@ -23,7 +23,7 @@ export interface AppInfoStore extends State {
   isLoadingOff: () => void;
 }
 
-// Si quieres ocupar logica compleja, puedes manejar las actions en otro archivo
+// Si quieres ocupar lógica compleja, puedes manejar las actions en otro archivo.
 const actions: StateCreator<AppInfoStore> = (set) => ({
   ...initialState,
   update: (data) => set((state) => ({ ...state, ...data })),
@@ -32,8 +32,6 @@ const actions: StateCreator<AppInfoStore> = (set) => ({
   isLoadingOn: () => set((state) => ({ ...state, isLoadingGlobal: true })),
   isLoadingOff: () => set((state) => ({ ...state, isLoadingGlobal: false })),
 });
-
-// ------------BOILERPLATE-----
 
 export const useAppInfoStore = create<AppInfoStore>()(
   devtools(actions, { name: 'AppInfo' }),

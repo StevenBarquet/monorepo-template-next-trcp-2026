@@ -3,13 +3,7 @@ import { randomUUID } from "node:crypto";
 import { tracked } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "src/server/api/trpc";
-
-/** Forma de una notificación emitida por el servidor. */
-type Notification = {
-  id: string;
-  message: string;
-  timestamp: Date;
-};
+import { type Notificacion } from "src/server/entities/notifications/notificationsTypes";
 
 /**
  * Emitter in-memory. Sencillo y suficiente para un solo proceso.
@@ -33,9 +27,9 @@ export const notificationsRouter = createTRPCRouter({
   ping: publicProcedure
     .input(z.object({ message: z.string().min(1) }).optional())
     .mutation(({ input }) => {
-      const notification: Notification = {
+      const notification: Notificacion = {
         id: randomUUID(),
-        message: input?.message ?? "Hello from the server",
+        message: input?.message ?? "Hola desde el servidor",
         timestamp: new Date(),
       };
       emitter.emit(NOTIFY_EVENT, notification);
@@ -48,7 +42,7 @@ export const notificationsRouter = createTRPCRouter({
     for await (const [notification] of on(emitter, NOTIFY_EVENT, {
       signal: opts.signal,
     })) {
-      const n = notification as Notification;
+      const n = notification as Notificacion;
       yield tracked(n.id, n);
     }
   }),

@@ -1,43 +1,35 @@
 'use client';
 
-// ---Dependencies
-import { useState, type ReactElement } from 'react';
-// ---UI Dependencies
+import { type ReactElement } from 'react';
 import { Button, Input, Space } from 'antd';
+import { useCreateItemForm } from './useCreateItemForm';
 
 interface Props {
-  onCreate: (name: string) => void;
+  onCreate: (name: string) => void | Promise<void>;
   loading?: boolean;
 }
 
 /**
- * CreateItemForm: input + botón para crear un item (presentacional).
- * Maneja solo el estado del texto; delega el "crear" al padre vía `onCreate`.
- * Lo reutilizan ambos ejemplos de tRPC (React Query y cliente vanilla).
+ * CreateItemForm: input + botón para crear un item (presentacional puro).
+ * Toda la lógica del formulario vive en `useCreateItemForm`; el padre solo
+ * inyecta la operación de datos (`onCreate`), que difiere entre el ejemplo de
+ * React Query y el de cliente vanilla.
  */
 export function CreateItemForm({ onCreate, loading }: Props): ReactElement {
   // -----------------------CONSTS, HOOKS, STATES
-  const [name, setName] = useState('');
-
-  // -----------------------MAIN METHODS
-  function handleCreate(): void {
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    onCreate(trimmed);
-    setName('');
-  }
+  const { name, handleChange, handleSubmit } = useCreateItemForm({ onCreate });
 
   // -----------------------RENDER
   return (
-    <Space.Compact className="CreateItemForm" style={{ width: '100%' }}>
+    <Space.Compact className="CreateItemForm">
       <Input
         value={name}
-        onChange={(e) => setName(e.target.value)}
-        onPressEnter={handleCreate}
+        onChange={(e) => handleChange(e.target.value)}
+        onPressEnter={handleSubmit}
         placeholder="Nombre del nuevo item"
         allowClear
       />
-      <Button type="primary" onClick={handleCreate} loading={loading}>
+      <Button type="primary" onClick={handleSubmit} loading={loading}>
         Crear
       </Button>
     </Space.Compact>

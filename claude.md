@@ -286,7 +286,11 @@ SCSS modules have class collision names disabled — no need for `:global` to ta
 
 - Fetch hooks live in `src/app/_querys/<entity>/`
 - Hook names: `useFetch<Entity><Action>` (e.g., `useFetchExample`)
-- Hooks connect tRPC queries to the zustand store via `onSuccess` callback in the query options
+- Los fetch hooks devuelven el resultado de `useQuery` y los componentes consumen
+  `query.data` directamente (patrón idiomático de React Query 5). **No** existe el
+  callback `onSuccess` en `useQuery` en RQ5, así que no se usa para sincronizar al
+  store. Reserva Zustand para estado de cliente (UI, sesión), no para cachear la
+  respuesta del servidor — de eso ya se encarga React Query.
 
 ## Zustand Store Conventions
 
@@ -378,7 +382,8 @@ export function MyFormComponent(): ReactElement {
 ## useEffect Rules
 
 - **Never use `useEffect` unless absolutely impossible to achieve otherwise**
-- For syncing server data to store: use `onSuccess` callbacks in tRPC query hooks
+- Para datos del servidor: consume `query.data` del hook de React Query directamente
+  (no lo copies al store con un `useEffect`). React Query ya es tu cache de servidor.
 - For derived state: compute it inline or use Zustand computed functions
 - For subscriptions/event listeners: use dedicated hooks (`useEventListener`)
 - If you think you need `useEffect`, first consider: Zustand, context, `onSuccess`, computed values, or restructuring the data flow

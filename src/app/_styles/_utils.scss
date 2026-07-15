@@ -11,8 +11,8 @@
 }
 
 /** Limita el ancho máximo de un texto con una elipse */
-@mixin limitTextWidth($max-width) {
-  max-width: $max-width;
+@mixin limitTextWidth($maxWidth) {
+  max-width: $maxWidth;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -7,11 +7,10 @@ export const appRouter = createTRPCRouter({
   notifications: notificationsRouter,
 });
 
-// export type definition of API
 export type AppRouter = typeof appRouter;
 
 /**
- * Create a server-side caller for the tRPC API.
+ * Crea un caller de la API tRPC desde el servidor.
  * @example
  * const trpc = createCaller(createContext);
  * const res = await trpc.example.getAll();

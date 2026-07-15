@@ -1,14 +1,5 @@
 @use 'variables' as *;
 
-// @font-face {
-//   font-family: "Inter";
-//   src: url("/public/fonts/Inter-VariableFont_slnt\,wght.ttf") format("truetype-variations");
-//   font-weight: 100 900;
-//   font-stretch: 50% 200%;
-//   font-style: oblique 0deg 10deg;
-//   font-display: swap;
-// }
-
 html,
 body,
 main {
@@ -19,9 +10,10 @@ main {
 p {
   white-space: pre-line;
   font-size: 16px;
-  span {
-    color: $primaryColor;
-  }
+}
+
+p span {
+  color: $primaryColor;
 }
 
 h1 {

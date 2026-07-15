@@ -1,4 +1,3 @@
-// ---Firestore
 import {
   addDoc,
   collection,
@@ -20,7 +19,6 @@ import {
   type Transaction,
   writeBatch
 } from 'firebase/firestore';
-// ---Types
 import { type ITableName } from './dbConstants';
 import { db } from './firestoreConfig';
 import { type ArrayOfObjKeys } from 'src/shared/types/utils';
@@ -61,7 +59,6 @@ export function createFirestoreRepo<T extends Record<string, any>>(
   type PartialModelWithID = Partial<T> & { id: string };
 
   return {
-    /**safeCreate: Este método toma un objeto de entrada de tipo T, verifica si los campos únicos no existen ya, y luego crea un nuevo documento en la colección "collectionName" con los datos de entrada. Devuelve la referencia del documento creado. */
     safeCreate: withUnique
       ? async (input: T) => {
           let docOperation = undefined;
@@ -86,7 +83,6 @@ export function createFirestoreRepo<T extends Record<string, any>>(
             | DocumentReference<DocumentData>;
         }
       : undefined,
-    /**create: Este método toma un objeto de entrada de tipo T, verifica si los campos únicos no existen ya, y luego crea un nuevo documento en la colección "collectionName" con los datos de entrada. Devuelve la referencia del documento creado. */
     create: async (input: T) => {
       const fullData = { ...defaults, ...omit(input, ['id']) } as T;
 
@@ -98,13 +94,11 @@ export function createFirestoreRepo<T extends Record<string, any>>(
       );
       return docRef as DocumentReference<DocumentData> | undefined;
     },
-    /**delete: Este método toma un docId y elimina el documento con el ID dado de la colección "collectionName". */
     delete: async (docId: string) => {
       const docRef = doc(db, collectionName, docId);
       await deleteDoc(docRef);
       debug(`registro eliminado en "${collectionName}" con id: ${docId}`);
     },
-    /**deleteBatch: Este método toma un array de docIds y elimina los documentos con esos IDs de la colección "collectionName". */
     deleteBatch: async (docIds: string[]) => {
       const batch = writeBatch(db);
 
@@ -113,7 +107,6 @@ export function createFirestoreRepo<T extends Record<string, any>>(
         batch.delete(docRef);
       });
 
-      // Ejecutar todas las operaciones de eliminación en el lote
       await batch.commit();
 
       debug(
@@ -122,29 +115,24 @@ export function createFirestoreRepo<T extends Record<string, any>>(
         )}`
       );
     },
-    /**
-     * updateBatch: Este método toma un array de objetos PartialModelWithID y actualiza los documentos con esos IDs en la colección "collectionName".
-     */
     updateBatch: async (models: Array<PartialModelWithID>) => {
       const batch = writeBatch(db);
 
       models.forEach((model) => {
-        const { id, ...data } = model; // Extraer el ID y los datos a actualizar
+        const { id, ...data } = model;
         const docRef = doc(db, collectionName, id);
         batch.update(docRef, data);
       });
 
-      // Ejecutar todas las operaciones de actualización en el lote
       await batch.commit();
 
       debug(
         `Registros actualizados en "${collectionName}"`
       );
     },
-    /**safeUpdate: Este método toma un docId y un objeto que contiene los datos actualizados de tipo Partial<T>. Primero verifica si los campos únicos no existen ya y luego actualiza el documento con el ID dado en la colección "collectionName" con los datos actualizados. */
     safeUpdate: withUnique
       ? async (docId: string, updatedData: Partial<T>) => {
-          // Check the uniqueness of the fields before updating
+          // Valida la unicidad de los campos antes de actualizar.
           await runTransaction(db, async (transaction) => {
             await checkUniqueFields(
               transaction,
@@ -159,16 +147,14 @@ export function createFirestoreRepo<T extends Record<string, any>>(
           debug(`registro actualizado en "${collectionName}" con id: ${docId}`);
         }
       : undefined,
-    /**update: Este método toma un docId y un objeto que contiene los datos actualizados de tipo Partial<T>. Actualiza el documento con el ID dado en la colección "collectionName" con los datos actualizados sin comprobar los campos únicos. */
-    update: async ( updatedData: PartialModelWithID) => {
+    update: async (updatedData: PartialModelWithID) => {
       const docRef = doc(db, collectionName, updatedData.id);
       await updateDoc(docRef, omit(updatedData, ['id']));
       debug(`registro actualizado en "${collectionName}" con id: ${updatedData.id}`);
     },
-    /**safeUpsert: Este método toma un objeto de entrada de tipo PatchUser y primero verifica si los campos únicos no existen ya. Si el documento con el ID dado existe, actualiza el documento con los datos de entrada; de lo contrario, crea un nuevo documento en la colección "collectionName" con los datos de entrada. */
     safeUpsert: withUnique
       ? async (data: Partial<T> & { id: string }) => {
-          // Check the uniqueness of the fields before upserting
+          // Valida la unicidad de los campos antes del upsert.
           await runTransaction(db, async (transaction) => {
             await checkUniqueFields(transaction, collectionName, unique, data);
           });
@@ -184,7 +170,6 @@ export function createFirestoreRepo<T extends Record<string, any>>(
           );
         }
       : undefined,
-    /**upsert: Este método toma un objeto de entrada de tipo PatchUser. Si el documento con el ID dado existe, actualiza el documento con los datos de entrada; de lo contrario, crea un nuevo documento en la colección "collectionName" con los datos de entrada sin comprobar los campos únicos. */
     upsert: async (data: Partial<T> & { id: string }) => {
       const docRef = doc(db, collectionName, data.id);
       await setDoc(
@@ -196,7 +181,6 @@ export function createFirestoreRepo<T extends Record<string, any>>(
         `registro actualizado/agregado en "${collectionName}" con id: ${data.id}`
       );
     },
-    /**findById: Este método toma un docId y devuelve el documento con el ID dado de la colección "collectionName". Si el documento no existe, devuelve null. */
     findById: async (docId: string) => {
        try {
     debug(`Buscando documento en colección: ${collectionName} con ID: ${docId}`);
@@ -227,11 +211,10 @@ export function createFirestoreRepo<T extends Record<string, any>>(
       return null;
     }
   } catch (error) {
-    console.error(`Error al buscar documento con ID: ${docId} en la colección: ${collectionName}`, error);
+    debug(`Error al buscar documento con ID: ${docId} en la colección: ${collectionName} %O`, error);
     return null;
   }
     },
-    /**find: Este método toma un campo, un valor y un parámetro whereOp opcional. Consulta la colección "collectionName" en busca de documentos donde el campo especificado coincida con el valor dado utilizando la operación where especificada (por defecto "=="). Devuelve un objeto que contiene los resultados de la consulta como un array de objetos T y otras propiedades relacionadas con la consulta. */
     find: async (options?: {
       field?: keyof T;
       value?: unknown;
@@ -294,10 +277,10 @@ async function checkUniqueFields<T extends Record<string, any>>(
       const fieldSnap = await transaction.get(fieldRef);
 
       if (fieldSnap.exists()) {
-        throw new Error(`${String(fieldName)} already exists, dup key error`);
+        throw new Error(`${String(fieldName)} ya existe, error de clave duplicada`);
       }
 
-      // If the field value does not exist, add it to the unique collection
+      // Si el valor no existe aún, lo registra en la colección de únicos.
       transaction.set(fieldRef, { [fieldName]: fieldValue });
     }
   }

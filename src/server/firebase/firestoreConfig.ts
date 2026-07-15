@@ -12,7 +12,7 @@ const firebaseConfig: FirebaseOptions = {
   appId: allEnvs.FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
+// Inicializa Firebase
 const app = initializeApp(firebaseConfig);
 
 // Configurar Firestore con una base de datos no predeterminada

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import useEventListener from './useEventListener';
+import { useEventListener } from './useEventListener';
 import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect';
 
 interface WindowSize {
@@ -8,8 +8,7 @@ interface WindowSize {
 }
 
 /**
- * Easily retrieve window dimensions with this React Hook which also works onRezise.
- * @returns {WindowSize}
+ * Devuelve las dimensiones de la ventana y las mantiene sincronizadas en cada resize.
  */
 export function useWindowSize(): WindowSize {
   const [windowSize, setWindowSize] = useState<WindowSize>({
@@ -17,7 +16,7 @@ export function useWindowSize(): WindowSize {
     height: 0,
   });
 
-  const handleSize = () => {
+  const handleSize = (): void => {
     setWindowSize({
       width: window.innerWidth,
       height: window.innerHeight,
@@ -26,7 +25,7 @@ export function useWindowSize(): WindowSize {
 
   useEventListener('resize', handleSize);
 
-  // Set size at the first client-side load
+  // Fija el tamaño en la primera carga del cliente (aún sin evento de resize).
   useIsomorphicLayoutEffect(() => handleSize(), []);
 
   return windowSize;

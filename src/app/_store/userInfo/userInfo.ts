@@ -3,7 +3,6 @@ import { devtools, persist, type PersistOptions } from 'zustand/middleware';
 
 interface State {
   isAuth: boolean;
-  /**Controla si la vista del calendario es por cantidad o por tarea */
   isCountView: boolean;
 }
 
@@ -18,7 +17,7 @@ export interface UserInfoStore extends State {
   reset: () => void;
 }
 
-// Si quieres ocupar logica compleja, puedes manejar las actions en otro archivo
+// Si quieres ocupar lógica compleja, puedes manejar las actions en otro archivo.
 const actions: StateCreator<UserInfoStore> = (set) => ({
   ...initialState,
   update: (data) => set((state) => ({ ...state, ...data })),
@@ -26,7 +25,6 @@ const actions: StateCreator<UserInfoStore> = (set) => ({
   reset: () => set(() => initialState),
 });
 
-// ------------BOILERPLATE-----
 type PersistFn = (
   config: StateCreator<UserInfoStore>,
   options: PersistOptions<UserInfoStore>,

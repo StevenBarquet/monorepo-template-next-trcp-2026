@@ -1,12 +1,10 @@
 'use client';
 
-// ---Dependencies
-import type { ReactElement } from 'react';
-// ---UI Dependencies
+import { type ReactElement } from 'react';
 import { Button, Checkbox } from 'antd';
 import { Icon } from '@iconify/react';
-// ---Config/Utils
 import { type ExampleFromDB } from 'src/server/entities/example/exampleTypes';
+import style from './ItemsList.module.scss';
 
 interface Props {
   items?: ExampleFromDB[];
@@ -29,12 +27,12 @@ export function ItemsList({
   onDelete,
 }: Props): ReactElement {
   // -----------------------RENDER
-  if (isLoading) return <p className="ItemsList">Cargando…</p>;
-  if (error) return <p className="ItemsList">Error: {error}</p>;
-  if (!items?.length) return <p className="ItemsList">Sin items.</p>;
+  if (isLoading) return <p className={style.ItemsList}>Cargando…</p>;
+  if (error) return <p className={style.ItemsList}>Error: {error}</p>;
+  if (!items?.length) return <p className={style.ItemsList}>Sin items.</p>;
 
   return (
-    <ul className="ItemsList">
+    <ul className={style.ItemsList}>
       {items.map((item) => (
         <li key={item.id}>
           <Checkbox

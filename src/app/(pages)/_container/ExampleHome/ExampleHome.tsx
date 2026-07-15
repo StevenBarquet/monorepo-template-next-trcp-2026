@@ -1,11 +1,8 @@
 'use client';
 
-// ---Dependencies
-import type { ReactElement } from 'react';
-// ---Components
+import { type ReactElement } from 'react';
 import { HelloWorld } from './HelloWorld/HelloWorld';
 import { VanillaExample } from './VanillaExample/VanillaExample';
-// ---Config
 import style from './ExampleHome.module.scss';
 
 /**

@@ -21,7 +21,7 @@ main {
 }
 // -----------TRUE GLOBAL
 
-.center-block {
+.centerBlock {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,16 +36,15 @@ main {
   user-select: none;
 }
 
-// Week picker popup (position + content-specific styles only)
-.week-picker-popup {
+// Week picker popup (solo posición + estilos de contenido específicos).
+.weekPickerPopup {
   left: 50% !important;
   transform: translateX(-50%) !important;
 
-  .ant-picker-content {
-    th, td {
-      padding: 8px 12px;
-      font-size: 14px;
-    }
+  .ant-picker-content th,
+  .ant-picker-content td {
+    padding: 8px 12px;
+    font-size: 14px;
   }
 
   .ant-picker-header {

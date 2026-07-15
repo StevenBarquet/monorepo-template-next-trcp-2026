@@ -1,10 +1,8 @@
 'use client';
 
-// ---Dependencies
 import { type ReactElement } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Icon } from '@iconify/react';
-// ---Config
 import style from './BottomNav.module.scss';
 
 const TABS = [

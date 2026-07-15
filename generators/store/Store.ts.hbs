@@ -25,8 +25,6 @@ const actions: StateCreator<{{pascalCase name}}Store> = (set) => ({
   reset: () => set(() => initialState),
 });
 
-// ------------BOILERPLATE-----
-
 export const use{{pascalCase name}}Store = create<{{pascalCase name}}Store>()(
   devtools(actions, { name: '{{pascalCase name}}' }),
 );

@@ -1,10 +1,7 @@
 'use client';
 
-// ---Dependencies
-import type { ReactElement } from 'react';
-// ---UI Dependencies
+import { type ReactElement } from 'react';
 import { Button } from 'antd';
-// ---Custom Hooks
 import {
   useFetchExample,
   useUpsertExample,
@@ -14,13 +11,10 @@ import {
   useOnNotification,
   usePingNotification,
 } from 'src/app/_querys/notifications/useNotifications';
-// ---Store
-import { useExampleStore } from 'src/app/_store/exampleData/exampleStore';
-// ---Components
+import { allEnvs } from 'src/shared/config/allEnvs';
 import { ItemsList } from '../ItemsList/ItemsList';
 import { CreateItemForm } from '../CreateItemForm/CreateItemForm';
-// ---Config/Utils
-import { allEnvs } from 'src/shared/config/allEnvs';
+import style from './HelloWorld.module.scss';
 
 /**
  * HelloWorld: ejemplo end-to-end de tRPC con el patrón **TanStack React Query**
@@ -35,7 +29,6 @@ import { allEnvs } from 'src/shared/config/allEnvs';
 export function HelloWorld(): ReactElement {
   // -----------------------CONSTS, HOOKS, STATES
   const query = useFetchExample();
-  const { items } = useExampleStore();
   const upsert = useUpsertExample();
   const remove = useDeleteExample();
   const { notifications } = useOnNotification();
@@ -56,24 +49,24 @@ export function HelloWorld(): ReactElement {
 
   // -----------------------RENDER
   return (
-    <div className="HelloWorld">
+    <div className={style.HelloWorld}>
       <p>
         Entorno actual: <span>{allEnvs.NODE_ENV}</span>
       </p>
 
       <p>tRPC · example (React Query):</p>
       <ItemsList
-        items={items}
+        items={query.data}
         isLoading={query.isLoading}
         error={query.error?.message ?? null}
         onToggle={handleToggle}
         onDelete={handleDelete}
       />
-      <div style={{ marginTop: 12 }}>
+      <div className="formRow">
         <CreateItemForm onCreate={handleCreate} loading={upsert.isPending} />
       </div>
 
-      <p style={{ marginTop: 12 }}>tRPC · subscription (SSE):</p>
+      <p className="subscriptionTitle">tRPC · subscription (SSE):</p>
       <Button onClick={() => ping({ message: 'Hola desde el cliente' })} loading={isPinging}>
         Enviar notificación
       </Button>

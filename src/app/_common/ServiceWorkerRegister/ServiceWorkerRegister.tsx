@@ -1,9 +1,9 @@
 'use client';
 
-// ---Dependencies
 import { useEffect } from 'react';
+import { allEnvs } from 'src/shared/config/allEnvs';
 
-export function ServiceWorkerRegister() {
+export function ServiceWorkerRegister(): null {
   // -----------------------CONSTS, HOOKS, STATES
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export function ServiceWorkerRegister() {
     // intercepta cada navegación y choca con el HMR/RSC de Next → recargas
     // infinitas de `GET /`. Además desregistramos cualquier SW previo para
     // que un dev que ya lo tenía instalado se auto-corrija sin borrar caché a mano.
-    if (process.env.NODE_ENV !== 'production') {
+    if (allEnvs.NODE_ENV !== 'production') {
       void navigator.serviceWorker
         .getRegistrations()
         .then((registrations) =>

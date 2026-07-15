@@ -1,6 +1,7 @@
-// ---Dependencies
+'use client';
+
 import { ConfigProvider } from 'antd';
-import React, { type ReactNode } from 'react';
+import { type ReactElement, type ReactNode } from 'react';
 import colors from './appColors.module.scss';
 
 export const appColors = colors;
@@ -9,11 +10,7 @@ interface Props {
   children: ReactNode;
 }
 
-/**
- * AntdProv Component:  Descripción del comportamiento...
- * @param {Props} props - Parámetros del componente como: ...
- */
-export function AntdProv({ children }: Props) {
+export function AntdProv({ children }: Props): ReactElement {
   // -----------------------CONSTS, HOOKS, STATES
   // -----------------------MAIN METHODS
   // -----------------------AUX METHODS

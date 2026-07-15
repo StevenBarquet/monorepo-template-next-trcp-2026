@@ -9,20 +9,21 @@ import {
 } from '@trpc/client';
 import { createTRPCReact } from '@trpc/react-query';
 import { type inferRouterInputs, type inferRouterOutputs } from '@trpc/server';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import SuperJSON from 'superjson';
 
 import { type AppRouter } from 'src/server/api/root';
+import { allEnvs } from 'src/shared/config/allEnvs';
 
 const createQueryClient = () => new QueryClient();
 
 let clientQueryClientSingleton: QueryClient | undefined = undefined;
 const getQueryClient = () => {
   if (typeof window === 'undefined') {
-    // Server: always make a new query client
+    // Server: siempre un query client nuevo por request.
     return createQueryClient();
   }
-  // Browser: use singleton pattern to keep the same query client
+  // Browser: singleton para reutilizar el mismo query client.
   return (clientQueryClientSingleton ??= createQueryClient());
 };
 
@@ -42,7 +43,7 @@ export type RouterInputs = inferRouterInputs<AppRouter>;
  */
 export type RouterOutputs = inferRouterOutputs<AppRouter>;
 
-export function TRPCReactProvider(props: { children: React.ReactNode }) {
+export function TRPCReactProvider(props: { children: React.ReactNode }): ReactElement {
   const queryClient = getQueryClient();
 
   const [trpcClient] = useState(() =>
@@ -50,7 +51,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
       links: [
         loggerLink({
           enabled: (op) =>
-            process.env.NODE_ENV === 'development' ||
+            allEnvs.NODE_ENV === 'development' ||
             (op.direction === 'down' && op.result instanceof Error),
         }),
         // splitLink enruta por tipo de operación:
@@ -85,8 +86,10 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
   );
 }
 
-export function getBaseTrcpUrl() {
+export function getBaseTrcpUrl(): string {
   if (typeof window !== 'undefined') return window.location.origin;
+  // VERCEL_URL/PORT son variables de infraestructura inyectadas por el host, no
+  // config de app: no pasan por allEnvs porque no existen en local y romperían verify().
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
   return `http://localhost:${process.env.PORT ?? 3000}`;
 }

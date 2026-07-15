@@ -11,30 +11,29 @@
  * arr.sort(compare);
  * console.log(arr); // Salida esperada: ['3', '4', '10', '23', '42', '63', 'ABC', 'adidas', 'ax', 'ba', 'mof', '[', ')']
  */
-export function compare(a: string | number, b: string | number) {
+export function compare(a: string | number, b: string | number): number {
   const symbols = "()[]{}@#$%¨&*-_=+".split("");
-  // Convertir a y b a cadenas si no lo son ya
-  a = String(a);
-  b = String(b);
 
-  // Manejar símbolos como caracteres especiales
-  if (symbols.includes(a)) a = "zzzzzzz";
-  if (symbols.includes(b)) b = "zzzzzzz";
+  let valA = String(a);
+  let valB = String(b);
 
-  // Comparar números
-  if (!isNaN(Number(a)) && !isNaN(Number(b))) {
-    return Number(a) - Number(b);
+  if (symbols.includes(valA)) valA = "zzzzzzz";
+  if (symbols.includes(valB)) valB = "zzzzzzz";
+
+  const numA = Number(valA);
+  const numB = Number(valB);
+
+  if (!Number.isNaN(numA) && !Number.isNaN(numB)) {
+    return numA - numB;
   }
 
-  // Comparar letras
-  if (isNaN(Number(a)) && isNaN(Number(b))) {
-    return a.toUpperCase().localeCompare(b.toUpperCase());
+  if (Number.isNaN(numA) && Number.isNaN(numB)) {
+    return valA.toUpperCase().localeCompare(valB.toUpperCase());
   }
 
-  // Si uno es número y otro letra, el número va primero
-  if (!isNaN(Number(a))) return -1;
-  if (!isNaN(Number(b))) return 1;
+  // Si uno es número y otro letra, el número va primero.
+  if (!Number.isNaN(numA)) return -1;
+  if (!Number.isNaN(numB)) return 1;
 
-  // Si ninguno de los casos anteriores, mantener el orden original
   return 0;
 }
